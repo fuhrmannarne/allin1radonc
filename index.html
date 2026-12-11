@@ -1025,8 +1025,7 @@ function defaultTools(){
   };
 }
 function defaultState(){
-  var p=parse("55/2,75 vs 2x12");
-  return {tab:"calc",tool:null,ab:10,abCustom:false,mode:"compare",schemes:p.schemes,cmd:"",open:{},tools:defaultTools()};
+  return {tab:"calc",tool:null,ab:10,abCustom:false,mode:"compare",schemes:[newSeries(null)],cmd:"",open:{},tools:defaultTools()};
 }
 function save(){ try{ localStorage.setItem(STORE,JSON.stringify(state)); }catch(e){} }
 function load(){
