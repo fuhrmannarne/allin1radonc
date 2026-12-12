@@ -22,7 +22,9 @@ input[type=time]{font:inherit;font-weight:600;font-size:1rem;color:var(--ink);ba
 .tg-h{grid-column:1/-1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 2px 0}
 .tg-h:first-child{margin-top:0}
 
-.ov-late .ov-row{grid-template-columns:minmax(0,1fr) 50px 50px 54px 48px;gap:5px}
+.ov-late .ov-row{grid-template-columns:minmax(0,1fr) 46px 46px 50px 44px;gap:4px}
+@media (max-width:420px){.ov-late .ov-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}.ov-late .ov-ab{min-width:40px}}
+@media (max-width:350px){.ov-late .ov-row{grid-template-columns:minmax(0,1fr) 40px 42px 46px 40px;font-size:.84rem}.ov-late .ov-name .idx{display:none}.ov-late .ov-ab{min-width:36px;padding:3px 4px}}
 .ov-head .ov-l3{line-height:1.15;text-transform:none;letter-spacing:0}
 .fold-sum{font-size:.85rem;font-weight:700;color:var(--muted);white-space:nowrap}
 .card:not(.fold) .fold-sum{display:none}
@@ -36,8 +38,11 @@ input[type=time]{font:inherit;font-weight:600;font-size:1rem;color:var(--ink);ba
 
 .top{justify-content:flex-end}
 .top .top-btns{margin-left:auto}
+
+/* Überlagernde Flächen immer deckend, auch bei transparenten Designs */
+.app-menu,.lang-menu,.sheet,.drag-ghost{background:linear-gradient(var(--card),var(--card)),var(--bg)!important}
 </style></head><body>
-<title>Radora</title>
+<title>Strahlentherapie-Rechner</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: ruhige Rechner-App in einer Spalte – Eingabezeile und große Ergebniskarten; Werkzeuge als Kacheln mit eigener Ansicht */
@@ -524,7 +529,7 @@ body.pc #tab-help,body.pc #tab-info{max-width:860px;width:100%;margin:0 auto}
 
 <main>
   <div class="top">
-    <h1 class="notr" hidden>Radora</h1>
+    <h1 class="notr" hidden>Strahlentherapie-Rechner</h1>
     <div class="top-btns"><button type="button" class="menu-btn" id="menu-btn" aria-label="Menü" aria-haspopup="true" aria-expanded="false" title="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="app-menu" id="app-menu" hidden>
         <div class="am-sec"><span class="am-lbl">Sprache</span><div class="seg seg-full c3 notr" role="group" aria-label="Sprache"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div>
